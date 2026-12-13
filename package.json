@@ -1,0 +1,37 @@
+{
+  "name": "lumi-motion-film",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LUMI — cinematic UI/UX motion design film built with Remotion + React",
+  "scripts": {
+    "preview": "remotion studio src/index.ts",
+    "start": "remotion studio src/index.ts",
+    "render:preview": "node scripts/render-robust.mjs --comp=LumiPreview --fps=30 --out=out/LUMI-Preview-1080p.mp4",
+    "render:preview:simple": "remotion render src/index.ts LumiPreview out/LUMI-Preview-1080p.mp4 --concurrency=6",
+    "render:final": "node scripts/render-robust.mjs --comp=LumiFinal --fps=60 --out=out/LUMI-Final-4K.mp4",
+    "render:final:simple": "remotion render src/index.ts LumiFinal out/LUMI-Final-4K.mp4 --concurrency=4",
+    "render:scene": "node scripts/render-scene.mjs",
+    "thumbnail": "remotion still src/index.ts LumiFinal out/LUMI-Thumbnail.png --frame=2592",
+    "stills": "node scripts/stills.mjs",
+    "verify": "node scripts/verify.mjs",
+    "assets": "node scripts/fetch-assets.mjs && node scripts/make-ui-images.mjs",
+    "ui-images": "node scripts/make-ui-images.mjs",
+    "fonts": "node scripts/setup-fonts.mjs",
+    "audio": "node scripts/make-audio.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "@types/react": "^18.3.0",
+    "typescript": "^5.4.0"
+  }
+}

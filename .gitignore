@@ -1,0 +1,18 @@
+# dependencies & caches
+node_modules/
+.remotion/
+*.log
+.DS_Store
+
+# raw downloads used by `npm run assets` (re-creatable, ~67 MB)
+scripts/.raw/
+
+# render scratch space and debug renders
+out/.render-*/
+out/scenes/
+
+# old placeholder from the first scaffold
+out/lumi-final.mp4
+
+# the 4K master is 78 MB — publish it as a GitHub Release asset instead of committing it to history
+out/LUMI-Final-4K.mp4
